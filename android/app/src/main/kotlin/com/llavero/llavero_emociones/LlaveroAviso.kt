@@ -12,7 +12,7 @@ import android.os.Build
 
 // Aviso normal de movimiento (modo reposo). Sin alarma, sin vibracion en bucle, sin WakeLock.
 object LlaveroAviso {
-    private const val CANAL = "llavero_movimiento"
+    private const val CANAL = "llavero_movimiento2"
     private const val NOTIF_ID = 4 // 1 = servicio, 2 = alarma
 
     // true mientras MainActivity esta visible; si es true, Dart ya muestra y registra el aviso.
@@ -40,8 +40,9 @@ object LlaveroAviso {
 
         val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            nm.deleteNotificationChannel("llavero_movimiento")
             nm.createNotificationChannel(
-                NotificationChannel(CANAL, "Movimiento del llavero", NotificationManager.IMPORTANCE_DEFAULT)
+                NotificationChannel(CANAL, "Movimiento del llavero", NotificationManager.IMPORTANCE_HIGH)
             )
         }
         val abrir = Intent(ctx, MainActivity::class.java).apply {

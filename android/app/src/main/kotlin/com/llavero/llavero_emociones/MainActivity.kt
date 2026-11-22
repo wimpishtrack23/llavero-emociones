@@ -41,7 +41,8 @@ class MainActivity : FlutterActivity() {
 
     private fun tienePermiso(): Boolean =
         Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
-                checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED
+                (checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED &&
+                        checkSelfPermission(Manifest.permission.BLUETOOTH_SCAN) == PackageManager.PERMISSION_GRANTED)
 
     private fun tienePermisoNotif(): Boolean =
         Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
@@ -53,7 +54,7 @@ class MainActivity : FlutterActivity() {
             return
         }
         permisoPendiente = result
-        requestPermissions(arrayOf(Manifest.permission.BLUETOOTH_CONNECT), 77)
+        requestPermissions(arrayOf(Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN), 77)
     }
 
     private fun pedirPermisoNotif(result: MethodChannel.Result) {
@@ -68,7 +69,7 @@ class MainActivity : FlutterActivity() {
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == 77) {
-            val ok = grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED
+            val ok = grantResults.isNotEmpty() && grantResults.all { it == PackageManager.PERMISSION_GRANTED }
             permisoPendiente?.success(ok)
             permisoPendiente = null
         }

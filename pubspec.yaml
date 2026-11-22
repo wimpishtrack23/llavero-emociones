@@ -2,7 +2,7 @@ name: llavero_emociones
 description: "A new Flutter project."
 publish_to: 'none'
 
-version: 1.0.9+10
+version: 1.0.12+13
 
 environment:
   sdk: ^3.13.1

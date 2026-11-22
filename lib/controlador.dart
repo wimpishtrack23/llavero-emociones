@@ -63,6 +63,7 @@ class Controlador extends ChangeNotifier {
   Timer? _timerRecordatorio;
   StreamSubscription? _subEventos;
   StreamSubscription? _subBt;
+  StreamSubscription? _subReposo;
   bool _ocupado = false;
 
   Future<void> iniciar() async {
@@ -84,6 +85,15 @@ class Controlador extends ChangeNotifier {
       _avisarAlertasSos(s);
       notifyListeners();
     });
+
+    _subReposo = FirebaseFirestore.instance.doc('config/reposo').snapshots().listen((d) async {
+      final v = d.data()?['activo'];
+      if (v is bool && v != reposo) {
+        reposo = v;
+        (await SharedPreferences.getInstance()).setBool('reposo', v);
+        notifyListeners();
+      }
+    }, onError: (_) {});
 
     if (!kIsWeb) {
       // En el celular: Bluetooth clásico con código nativo. En web se conecta con el botón.
@@ -159,6 +169,7 @@ class Controlador extends ChangeNotifier {
     _subBt?.cancel();
     _timerRecordatorio?.cancel();
     _subEventos?.cancel();
+    _subReposo?.cancel();
     super.dispose();
   }
 
@@ -181,6 +192,7 @@ class Controlador extends ChangeNotifier {
     reposo = v;
     notifyListeners();
     (await SharedPreferences.getInstance()).setBool('reposo', v);
+    FirebaseFirestore.instance.doc('config/reposo').set({'activo': v}).catchError((_) {});
   }
 
   // ---------- Firestore ----------
