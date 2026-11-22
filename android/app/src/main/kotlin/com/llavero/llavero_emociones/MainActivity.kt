@@ -19,6 +19,14 @@ import io.flutter.plugin.common.MethodChannel
 
 // La conexion Bluetooth y la alarma viven en LlaveroBt, LlaveroAlarma y LlaveroServicio.
 class MainActivity : FlutterActivity() {
+    override fun onStart() {
+        super.onStart()
+        LlaveroAviso.appVisible = true
+    }
+    override fun onStop() {
+        LlaveroAviso.appVisible = false
+        super.onStop()
+    }
     private val canal = "llavero/bt"
     private val canalEventos = "llavero/bt_eventos"
     private val main = Handler(Looper.getMainLooper())

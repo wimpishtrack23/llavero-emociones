@@ -67,6 +67,7 @@ class Controlador extends ChangeNotifier {
 
   Future<void> iniciar() async {
     final p = await SharedPreferences.getInstance();
+    reposo = p.getBool('reposo') ?? false;
     contacto = p.getString('contacto') ?? '';
     ultimaDireccion = p.getString('btDireccion');
     ultimoNombre = p.getString('btNombre');
@@ -176,9 +177,10 @@ class Controlador extends ChangeNotifier {
     notifyListeners();
   }
 
-  void setReposo(bool v) {
+  Future<void> setReposo(bool v) async {
     reposo = v;
     notifyListeners();
+    (await SharedPreferences.getInstance()).setBool('reposo', v);
   }
 
   // ---------- Firestore ----------

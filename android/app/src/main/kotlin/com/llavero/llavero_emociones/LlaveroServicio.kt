@@ -99,6 +99,7 @@ class LlaveroServicio : Service() {
                 LlaveroAlarma.sonar(this, "ALERTA MAXIMA", "El llavero mando una alerta. Abre la app para ver la ubicacion.")
             }
             "E1", "E2", "E3" -> LlaveroAlarma.parar(this)
+            "M" -> if (hace <= 300) LlaveroAviso.movimiento(this)
         }
     }
 
