@@ -58,3 +58,5 @@ key.properties
 
 entrega/
 *.apk
+
+.firebase/

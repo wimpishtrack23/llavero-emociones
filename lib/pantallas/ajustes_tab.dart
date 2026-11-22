@@ -70,8 +70,16 @@ class _AjustesTabState extends State<AjustesTab> {
         ],
         if (ctrl.conectado)
           OutlinedButton(onPressed: ctrl.desconectar, child: const Text('Desconectar')),
-        if (ctrl.ultimaDireccion != null)
+        if (ctrl.ultimaDireccion != null) ...[
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('Conexión automática'),
+            subtitle: Text(ctrl.autoConectar ? 'El llavero se conecta solo' : 'Apagada: conecta a mano con Ver emparejados'),
+            value: ctrl.autoConectar,
+            onChanged: ctrl.setAutoConectar,
+          ),
           TextButton(onPressed: ctrl.olvidarLlavero, child: const Text('Olvidar llavero guardado')),
+        ],
         if (!ctrl.conectado)
           for (final d in ctrl.emparejados)
             ListTile(

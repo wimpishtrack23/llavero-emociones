@@ -77,7 +77,7 @@ class LlaveroServicio : Service() {
                 if (!LlaveroBt.conectado()) {
                     Log.d("Llavero", "sin conexion, dir=" + LlaveroBt.direccionGuardada(this) + " puede=" + puedeConectar())
                     val dir = LlaveroBt.direccionGuardada(this)
-                    if (dir != null && puedeConectar()) {
+                    if (dir != null && puedeConectar() && this.getSharedPreferences("FlutterSharedPreferences", android.content.Context.MODE_PRIVATE).getBoolean("flutter.autoConectar", true)) {
                         val err = LlaveroBt.conectar(this, dir)
                         Log.d("Llavero", "conectar: " + (err ?: "OK"))
                         if (err == null) {

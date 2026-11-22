@@ -32,6 +32,7 @@ class Controlador extends ChangeNotifier {
 
   // ---- Estado ----
   bool reposo = false;
+  bool autoConectar = true;
   bool conectado = false;
   String estadoBt = 'Empareja el llavero en Ajustes > Bluetooth y elígelo aquí';
   String? ultimaDireccion; // llavero elegido por el usuario
@@ -69,6 +70,7 @@ class Controlador extends ChangeNotifier {
   Future<void> iniciar() async {
     final p = await SharedPreferences.getInstance();
     reposo = p.getBool('reposo') ?? false;
+    autoConectar = p.getBool('autoConectar') ?? true;
     contacto = p.getString('contacto') ?? '';
     ultimaDireccion = p.getString('btDireccion');
     ultimoNombre = p.getString('btNombre');
@@ -193,6 +195,13 @@ class Controlador extends ChangeNotifier {
     notifyListeners();
     (await SharedPreferences.getInstance()).setBool('reposo', v);
     FirebaseFirestore.instance.doc('config/reposo').set({'activo': v}).catchError((_) {});
+  }
+
+  Future<void> setAutoConectar(bool v) async {
+    autoConectar = v;
+    notifyListeners();
+    (await SharedPreferences.getInstance()).setBool('autoConectar', v);
+    if (!v) await desconectar();
   }
 
   // ---------- Firestore ----------
@@ -367,6 +376,7 @@ class Controlador extends ChangeNotifier {
 
   /// Se reconecta sola al llavero elegido (cada 6 s mientras no haya conexión).
   Future<void> _reconectar() async {
+    if (!autoConectar) return;
     if (conectado || _ocupado) return;
     final d = ultimaDireccion;
     if (d == null) return;
